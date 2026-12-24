@@ -1,6 +1,27 @@
+const { spawn } = require("node:child_process");
 const OBSConnection = require("./obs/connection");
 const TelemetryMonitor = require("./monitoring/telemetry");
 const DashboardServer = require("./dashboard/server");
+
+function openDashboard() {
+    if (process.platform !== "win32") return;
+    if (process.env.PUL5E_OPEN_BROWSER !== "1") return;
+
+    const browser = spawn(
+        "explorer.exe",
+        ["http://localhost:8001"],
+        {
+            detached: true,
+            stdio: "ignore"
+        }
+    );
+
+    browser.on("error", () => {
+        console.log("[PUL5E] Open http://localhost:8001 manually.");
+    });
+
+    browser.unref();
+}
 
 async function main() {
     const obs = new OBSConnection();
@@ -34,9 +55,12 @@ async function main() {
         const version = await obs.getVersion();
 
         console.log("[PUL5E] OBS Version:", version.obsVersion);
-        console.log("[PUL5E] Monitoring started.");
 
         if (stopping) return;
+
+        console.log("[PUL5E] Monitoring started.");
+
+        openDashboard();
 
         await monitor.start((telemetry) => {
             dashboard.update(telemetry);
