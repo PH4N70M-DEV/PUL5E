@@ -1,0 +1,289 @@
+
+:root {
+    --background: #04000c;
+    --panel: #100b19;
+    --border: #282035;
+    --primary: #00fff0;
+    --accent: #ff00e6;
+    --text: #e9e9f2;
+    --muted: #968da7;
+    --success: #42e59c;
+    --warning: #ffb454;
+    --danger: #ff525e;
+}
+
+/* BASE */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 4%;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+h1,
+h2,
+strong {
+    font-family: Orbitron, Arial, sans-serif;
+}
+
+h1 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.branding p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* MAIN DASHBOARD */
+
+main {
+    width: 100%;
+    max-width: 1440px;
+    margin: auto;
+    padding: 28px 4%;
+    flex: 1;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.section-heading > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* TELEMETRY GRID */
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.metric,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    position: relative;
+}
+
+.metric {
+    min-height: 138px;
+    min-width: 0;
+    border-left: 3px solid var(--primary);
+    transition: border-color 0.2s ease;
+}
+
+.metric:hover {
+    border-color: var(--primary);
+}
+
+.metric::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 22px;
+    height: 3px;
+    background: var(--accent);
+}
+
+h3 {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 12px;
+}
+
+.metric strong,
+.stream-grid strong {
+    display: block;
+    font-size: 27px;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.metric > span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* TELEMETRY CHART */
+
+.panel {
+    margin-bottom: 20px;
+}
+
+#cpu-chart {
+    display: block;
+    width: 100%;
+    height: 220px;
+}
+
+/* STREAM OUTPUT */
+
+.stream-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* STATUS INDICATORS */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.status-dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+[data-state="connected"],
+[data-state="live"] {
+    color: var(--success) !important;
+}
+
+[data-state="waiting"],
+[data-state="reconnecting"] {
+    color: var(--warning) !important;
+}
+
+[data-state="disconnected"] {
+    color: var(--danger) !important;
+}
+
+[data-state="offline"] {
+    color: var(--muted) !important;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 4%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer a {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stream-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 24px;
+    }
+
+    .brand-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .metric {
+        padding: 14px;
+    }
+
+    .metric strong,
+    .stream-grid strong {
+        font-size: 20px;
+    }
+
+    #cpu-chart {
+        height: 180px;
+    }
+}
+
+@media (max-width: 360px) {
+    .metrics,
+    .stream-grid {
+        grid-template-columns: 1fr;
+    }
+}
