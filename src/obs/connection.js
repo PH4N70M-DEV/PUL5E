@@ -2,8 +2,8 @@ const { OBSWebSocket } = require("obs-websocket-js");
 
 class OBSConnection {
     constructor(client = new OBSWebSocket()) {
-    this.obs = client;
-}
+        this.obs = client;
+    }
 
     async connect(password) {
         await this.obs.connect(
@@ -21,6 +21,10 @@ class OBSConnection {
 
     async getStats() {
         return await this.obs.call("GetStats");
+    }
+
+    async getStreamStatus() {
+        return await this.obs.call("GetStreamStatus");
     }
 
     async disconnect() {
