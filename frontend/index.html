@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUL5E</title>
+    <link rel="icon" href="/assets/logo.png">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="branding">
+            <img src="/assets/logo.png" class="brand-logo" alt="PUL5E">
+
+            <div>
+                <h1>PUL5E</h1>
+                <p>Stream Health Monitor</p>
+            </div>
+        </div>
+
+        <div id="connection-status" class="status" data-state="waiting">
+            <span class="status-dot"></span>
+            <span id="connection-label">Waiting for OBS</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="section-heading">
+            <h2>Live Monitoring</h2>
+            <span id="last-update">Awaiting telemetry</span>
+        </div>
+
+        <section class="metrics">
+            <article class="metric">
+                <h3>CPU Usage</h3>
+                <strong id="cpu">--</strong>
+                <span>OBS process</span>
+            </article>
+
+            <article class="metric">
+                <h3>Memory Usage</h3>
+                <strong id="memory">--</strong>
+                <span>OBS process</span>
+            </article>
+
+            <article class="metric">
+                <h3>Frame Rate</h3>
+                <strong id="fps">--</strong>
+                <span>Rendering FPS</span>
+            </article>
+
+            <article class="metric">
+                <h3>Render Time</h3>
+                <strong id="render-time">--</strong>
+                <span>Milliseconds per frame</span>
+            </article>
+
+            <article class="metric">
+                <h3>Render Skipped</h3>
+                <strong id="render-skipped">--</strong>
+                <span>Total frames</span>
+            </article>
+
+            <article class="metric">
+                <h3>Output Skipped</h3>
+                <strong id="output-skipped">--</strong>
+                <span>Total frames</span>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>CPU Activity</h2>
+                <span>Last 60 samples</span>
+            </div>
+
+            <canvas id="cpu-chart" role="img"
+                aria-label="OBS CPU usage history"></canvas>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Stream Output</h2>
+                <span id="stream-status" class="status"
+                    data-state="waiting">UNKNOWN</span>
+            </div>
+
+            <div class="stream-grid">
+                <div>
+                    <h3>Duration</h3>
+                    <strong id="duration">--</strong>
+                </div>
+
+                <div>
+                    <h3>Dropped Frames</h3>
+                    <strong id="dropped-frames">--</strong>
+                </div>
+
+                <div>
+                    <h3>Congestion</h3>
+                    <strong id="congestion">--</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>PUL5E v0.1.0</span>
+        <a href="https://github.com/PH4N70M-DEV/PUL5E">
+            Developed by PH4N70M
+        </a>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
