@@ -12,6 +12,8 @@
     --danger: #ff525e;
 }
 
+/* BASE */
+
 * {
     box-sizing: border-box;
 }
@@ -25,6 +27,8 @@ body {
     color: var(--text);
     font-family: Arial, sans-serif;
 }
+
+/* HEADER */
 
 header {
     display: flex;
@@ -49,7 +53,9 @@ header {
     object-fit: contain;
 }
 
-h1, h2, strong {
+h1,
+h2,
+strong {
     font-family: Orbitron, Arial, sans-serif;
 }
 
@@ -65,6 +71,8 @@ h1 {
     font-size: 13px;
     margin: 6px 0 0;
 }
+
+/* MAIN DASHBOARD */
 
 main {
     width: 100%;
@@ -94,14 +102,17 @@ main {
     font-size: 12px;
 }
 
+/* TELEMETRY GRID */
+
 .metrics {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 24px;
 }
 
-.metric, .panel {
+.metric,
+.panel {
     background: var(--panel);
     border: 1px solid var(--border);
     padding: 20px;
@@ -110,7 +121,13 @@ main {
 
 .metric {
     min-height: 138px;
+    min-width: 0;
     border-left: 3px solid var(--primary);
+    transition: border-color 0.2s ease;
+}
+
+.metric:hover {
+    border-color: var(--primary);
 }
 
 .metric::after {
@@ -132,11 +149,13 @@ h3 {
     margin: 0 0 12px;
 }
 
-.metric strong, .stream-grid strong {
+.metric strong,
+.stream-grid strong {
     display: block;
     font-size: 27px;
     color: var(--primary);
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
 .metric > span {
@@ -145,6 +164,8 @@ h3 {
     font-size: 12px;
     margin-top: 10px;
 }
+
+/* TELEMETRY CHART */
 
 .panel {
     margin-bottom: 20px;
@@ -156,11 +177,15 @@ h3 {
     height: 220px;
 }
 
+/* STREAM OUTPUT */
+
 .stream-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
+
+/* STATUS INDICATORS */
 
 .status {
     display: inline-flex;
@@ -177,6 +202,7 @@ h3 {
     width: 8px;
     border-radius: 50%;
     background: currentColor;
+    flex-shrink: 0;
 }
 
 [data-state="connected"],
@@ -197,6 +223,8 @@ h3 {
     color: var(--muted) !important;
 }
 
+/* FOOTER */
+
 footer {
     display: flex;
     flex-wrap: wrap;
@@ -213,20 +241,49 @@ footer a {
     color: var(--primary);
 }
 
+footer a:hover {
+    color: var(--accent);
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 800px) {
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stream-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 600px) {
     h1 {
         font-size: 24px;
     }
 
-    .metrics {
-        grid-template-columns: 1fr 1fr;
+    .brand-logo {
+        width: 48px;
+        height: 48px;
     }
 
     .metric {
         padding: 14px;
     }
 
-    .metric strong {
+    .metric strong,
+    .stream-grid strong {
         font-size: 20px;
+    }
+
+    #cpu-chart {
+        height: 180px;
+    }
+}
+
+@media (max-width: 360px) {
+    .metrics,
+    .stream-grid {
+        grid-template-columns: 1fr;
     }
 }
